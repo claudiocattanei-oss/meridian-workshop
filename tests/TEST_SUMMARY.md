@@ -2,7 +2,7 @@
 
 ## Test Coverage Overview
 
-All backend API tests are passing with **55 tests** covering the entire application functionality.
+All backend API tests are passing with **52 tests** covering the entire application functionality.
 
 ## Test Suites
 
@@ -30,19 +30,19 @@ All backend API tests are passing with **55 tests** covering the entire applicat
 - ✅ Quantity and cost type validation
 - ✅ Non-negative value validation
 
-### 3. Orders Endpoints (15 tests)
-- ✅ Get all orders
-- ✅ Filter by warehouse, category, status, month
-- ✅ Quarter filtering (Q1-2025)
-- ✅ Multiple filter combinations
-- ✅ Power Supplies category orders
-- ✅ Get specific order by ID
-- ✅ 404 handling for non-existent orders
-- ✅ Order items structure validation
-- ✅ Valid status values (Delivered, Shipped, Processing, Backordered)
-- ✅ Date format validation (ISO format)
-- ✅ Delivered orders have actual_delivery date
-- ✅ **Actual calculation**: Total value = sum(quantity × unit_price)
+### 3. Restocking Endpoints (12 tests) — NEW (R2)
+- ✅ Get restocking recommendations
+- ✅ Required fields structure validation
+- ✅ Data type validation
+- ✅ Non-negative value validation
+- ✅ Valid urgency values (critical, high, medium, low)
+- ✅ Estimated cost calculation (restock_quantity × unit_cost)
+- ✅ Results sorted ascending by days_remaining
+- ✅ Critical urgency threshold (≤ 15 days remaining)
+- ✅ Filter by warehouse
+- ✅ Filter by category
+- ✅ Combined warehouse + category filter
+- ✅ "all" filter returns same as no filter
 
 ### 4. Demand Forecast Endpoints (5 tests)
 - ✅ Get demand forecasts
@@ -101,9 +101,9 @@ python -m pytest backend/ -v
 ```
 
 ## Test Results
-- **Total Tests**: 55
-- **Passed**: 55 ✅
+- **Total Tests**: 52
+- **Passed**: 52 ✅
 - **Failed**: 0
-- **Warnings**: 3 (configuration-related, non-critical)
+- **Warnings**: 2 (configuration-related, non-critical)
 
 All tests validate the **actual implementation** without cheating or hardcoding success values!
